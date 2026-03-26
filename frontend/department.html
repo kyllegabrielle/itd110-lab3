@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments | Academic Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="user-avatar"><i class="fas fa-graduation-cap"></i></div>
+            <h2>ACADEMIA</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html"><i class="fas fa-user-graduate"></i> Students</a>
+            <a href="faculty.html"><i class="fas fa-chalkboard-teacher"></i> Faculty</a>
+            <a href="course.html"><i class="fas fa-book"></i> Courses</a>
+            <a href="department.html" class="active"><i class="fas fa-building"></i> Departments</a>
+        </nav>
+        <div class="sidebar-footer">
+            &copy; 2026 Academic Portal
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-search">
+                <i class="fas fa-search"></i> Search portal...
+            </div>
+            <div class="user-profile">
+                <span>Admin User</span>
+                <div class="user-avatar">AD</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Academic Departments</h1>
+                <div class="breadcrumb">Dashboard / Departments</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Active Departments</h3>
+                    <div class="value" id="total-departments">0</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Add Department</h2>
+                </div>
+                <div class="card-body">
+                    <form id="department-form">
+                        <input type="hidden" id="department-id">
+                        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="name">Department Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Computer Science">
+                            </div>
+                            <div class="form-group">
+                                <label for="code">Code</label>
+                                <input type="text" id="code" name="code" required placeholder="CS">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Mission / Description</label>
+                            <textarea id="description" name="description" rows="3" placeholder="Department mission statement..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="submit-btn" class="btn btn-primary">Create Department Record</button>
+                            <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel Edition</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>University Structure</h2>
+                </div>
+                <div class="table-responsive">
+                    <table id="department-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Department Name</th>
+                                <th>Courses</th>
+                                <th>Faculty Count</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="department-tbody">
+                        </tbody>
+                    </table>
+                    <p id="no-departments" class="hidden">No department records found.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/department.js"></script>
+</body>
+</html>
