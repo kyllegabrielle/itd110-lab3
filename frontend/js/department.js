@@ -53,8 +53,8 @@ function renderDepartments(departments) {
         row.innerHTML = `
             <td style="font-weight: 700; color: var(--primary)">${escapeHtml(dept.code)}</td>
             <td style="font-weight: 500">${escapeHtml(dept.name)}</td>
-            <td><i class="fas fa-book" style="font-size: 0.8rem; color: #94a3b8"></i> ${courseCount} Courses</td>
-            <td><i class="fas fa-chalkboard-teacher" style="font-size: 0.8rem; color: #94a3b8"></i> ${facultyCount} Staff</td>
+            <td><i class="fas fa-book" style="font-size: 0.8rem; color: var(--text-muted)"></i> ${courseCount} Courses</td>
+            <td><i class="fas fa-chalkboard-teacher" style="font-size: 0.8rem; color: var(--text-muted)"></i> ${facultyCount} Staff</td>
             <td>
                 <button class="btn-icon btn-edit-table" onclick="editDepartment('${dept._id}')" title="Edit"><i class="fas fa-edit"></i></button>
                 <button class="btn-icon btn-delete-table" onclick="deleteDepartment('${dept._id}')" title="Delete"><i class="fas fa-trash"></i></button>

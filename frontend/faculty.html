@@ -8,86 +8,73 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <div class="user-avatar"><i class="fas fa-graduation-cap"></i></div>
-            <h2>ACADEMIA</h2>
-        </div>
-        <nav class="sidebar-nav">
-            <a href="index.html"><i class="fas fa-user-graduate"></i> Students</a>
-            <a href="faculty.html" class="active"><i class="fas fa-chalkboard-teacher"></i> Faculty</a>
-            <a href="course.html"><i class="fas fa-book"></i> Courses</a>
-            <a href="department.html"><i class="fas fa-building"></i> Departments</a>
-        </nav>
-        <div class="sidebar-footer">
-            &copy; 2026 Academic Portal
-        </div>
-    </aside>
-
-    <div class="main-wrapper">
-        <header class="top-header">
-            <div class="header-search">
-                <i class="fas fa-search"></i> Search portal...
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">ACADEMIA</div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-user-graduate"></i> Students</a>
+                <a href="faculty.html" class="active"><i class="fas fa-chalkboard-teacher"></i> Faculty</a>
+                <a href="course.html"><i class="fas fa-book"></i> Courses</a>
+                <a href="department.html"><i class="fas fa-building"></i> Departments</a>
             </div>
             <div class="user-profile">
-                <span>Admin User</span>
-                <div class="user-avatar">AD</div>
+                <span style="margin-right: 10px;">Admin</span>
+                <i class="fas fa-user-circle fa-lg"></i>
             </div>
+        </nav>
+
+        <header class="page-header">
+            <div class="breadcrumb">Dashboard / Faculty</div>
+            <h1>Faculty Directory</h1>
         </header>
 
-        <main class="main-content">
-            <div class="page-header">
-                <h1>Faculty Members</h1>
-                <div class="breadcrumb">Dashboard / Faculty</div>
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Faculty</h3>
+                <div class="value" id="total-faculty">0</div>
             </div>
-
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <h3>Total Faculty</h3>
-                    <div class="value" id="total-faculty">0</div>
-                </div>
-                <div class="stat-card">
-                    <h3>Teaching Staff</h3>
-                    <div class="value" id="active-teachers">0</div>
-                </div>
+            <div class="stat-card">
+                <h3>Teaching Staff</h3>
+                <div class="value" id="active-teachers">0</div>
             </div>
+        </section>
 
+        <aside class="grid-side">
             <div class="card">
                 <div class="card-header">
-                    <h2>Add Faculty Member</h2>
+                    <h2>Add Faculty</h2>
                 </div>
                 <div class="card-body">
                     <form id="faculty-form">
                         <input type="hidden" id="faculty-id">
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                            <div class="form-group">
-                                <label for="name">Full Name</label>
-                                <input type="text" id="name" name="name" required placeholder="Dr. Alan Turing">
-                            </div>
-                            <div class="form-group">
-                                <label for="department">Department</label>
-                                <select id="department" name="departmentId">
-                                    <option value="">Select Department</option>
-                                </select>
-                            </div>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Dr. Alan Turing">
                         </div>
                         <div class="form-group">
-                            <label for="address">Office / Building Address</label>
+                            <label>Department</label>
+                            <select id="department" name="departmentId">
+                                <option value="">Select Department</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Office Address</label>
                             <input type="text" id="address" name="address" required placeholder="Building 4, Room 102">
                         </div>
                         <div class="form-group">
-                            <label for="courses">Assigned Courses</label>
-                            <select id="courses" name="courses" multiple>
-                            </select>
+                            <label>Courses</label>
+                            <select id="courses" name="courses" multiple></select>
                         </div>
                         <div class="form-actions">
-                            <button type="submit" id="submit-btn" class="btn btn-primary">Save Faculty Record</button>
-                            <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel Edition</button>
+                            <button type="submit" id="submit-btn" class="btn btn-primary">Save Record</button>
+                            <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel</button>
                         </div>
                     </form>
                 </div>
             </div>
+        </aside>
 
+        <main class="grid-main">
             <div class="card">
                 <div class="card-header">
                     <h2>Faculty Roster</h2>
@@ -99,14 +86,13 @@
                                 <th>Name</th>
                                 <th>Department</th>
                                 <th>Address</th>
-                                <th>Assigned Courses</th>
+                                <th>Courses</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
-                        <tbody id="faculty-tbody">
-                        </tbody>
+                        <tbody id="faculty-tbody"></tbody>
                     </table>
-                    <p id="no-faculty" class="hidden">No faculty records found.</p>
+                    <p id="no-faculty" class="hidden" style="text-align: center; padding: 40px; color: var(--text-muted);">No records found.</p>
                 </div>
             </div>
         </main>

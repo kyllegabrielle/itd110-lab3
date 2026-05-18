@@ -95,8 +95,8 @@ function renderCourses(courses) {
             <td style="font-weight: 600; color: var(--primary)">${escapeHtml(course.courseCode)}</td>
             <td>${escapeHtml(course.courseName)}</td>
             <td>${deptName}</td>
-            <td><span class="badge" style="background-color: #f1f5f9">${course.credits ?? '-'}</span></td>
-            <td><i class="fas fa-users" style="font-size: 0.8rem; color: #94a3b8"></i> ${studentCount}</td>
+            <td><span class="badge">${course.credits ?? '-'}</span></td>
+            <td><i class="fas fa-users" style="font-size: 0.8rem; color: var(--text-muted)"></i> ${studentCount}</td>
             <td>${facultyNames}</td>
             <td>
                 <button class="btn-icon btn-edit-table" onclick="editCourse('${course._id}')" title="Edit"><i class="fas fa-edit"></i></button>
